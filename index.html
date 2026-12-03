@@ -58,7 +58,7 @@ function fmtMm(v){return new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1,
 function ensembleModelData(json){
  const daily=json?.daily,dates=daily?.time;
  if(!Array.isArray(dates))throw new Error("datas do conjunto indisponíveis");
- const keys=Object.keys(daily).filter(k=>/^precipitation_sum_member\\d+$/.test(k));
+ const keys=Object.keys(daily).filter(k=>/^precipitation_sum_member\d+$/.test(k));
  if(keys.length<10)throw new Error("menos de 10 membros numéricos do ensemble");
  const result=[];
  for(const [dayIndex,date] of dates.entries()){
